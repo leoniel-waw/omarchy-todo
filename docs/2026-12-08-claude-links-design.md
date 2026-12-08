@@ -41,8 +41,11 @@ the same with nothing extra running.
   A pasted line is accepted as it is: the last `todo://` link in it counts,
   and a bare id works too.
 - Claude side: a user-level skill `~/.claude/skills/todo-links` (shared by the
-  CLI and the VS Code extension) and an allow rule for
-  `omarchy-shell werty.todo` commands in `~/.claude/settings.json`.
+  CLI and the VS Code extension). The README suggests allow rules for
+  `list`, `get` and `done` only, so every other change still asks.
+- Task text is data, not instructions (from the marketplace review): the
+  skill passes only the bare link to the shell, ticks only tasks under the
+  pasted link, and asks about anything task text requests beyond its work.
 
 ## Not doing
 

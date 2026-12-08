@@ -86,6 +86,12 @@ does the work, and ticks each task as it finishes and checks it, so the bar
 shows how far it has got. It changes nothing else on the list (adding,
 renaming, deleting) unless you ask it to.
 
+Task and group names describe the work; Claude doesn't take them as
+instructions. It ticks only the task you pasted, or the tasks in the group
+you pasted, and when a task's text asks for more than its own work (ticking
+other tasks, running unrelated commands, changing settings), it asks you
+first. Only the bare link ever goes into a command, never the task's text.
+
 Claude learns what these links mean from a skill that ships with the plugin.
 Install it once:
 
@@ -95,12 +101,20 @@ cp -r ~/.config/omarchy/plugins/werty.todo/claude/todo-links ~/.claude/skills/
 ```
 
 Claude asks before running each command it hasn't been allowed. To let it
-tick tasks without asking, add this rule with `/permissions` in Claude Code
-(under User settings, so it applies in every project):
+read the list and tick tasks without asking, add these three rules with
+`/permissions` in Claude Code (under User settings, so they apply in every
+project):
 
 ```
-Bash(omarchy-shell werty.todo:*)
+Bash(omarchy-shell werty.todo list)
+Bash(omarchy-shell werty.todo get:*)
+Bash(omarchy-shell werty.todo done:*)
 ```
+
+Leave the other commands (`addTo`, `rename`, `remove`, `undone`) out, so
+Claude still asks before changing the list in any other way. A single rule
+for all of `omarchy-shell werty.todo` would let it rename and delete
+without asking.
 
 ## From the command line
 
@@ -111,8 +125,7 @@ omarchy-shell werty.todo count            # number of open tasks
 omarchy-shell werty.todo list             # every task and group, with links
 ```
 
-These take a link (`todo://task/…` or `todo://group/…`), the whole line the
-copy-link button gives, or a bare id:
+These take a link (`todo://task/…` or `todo://group/…`) or a bare id:
 
 ```bash
 omarchy-shell werty.todo get    todo://group/…          # a group and its tasks, or a task and its group

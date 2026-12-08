@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "werty.todo",
   "name": "To-do",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "author": "werty",
   "description": "A to-do list in the bar, in groups, with links you can hand to Claude Code",
   "kinds": [
