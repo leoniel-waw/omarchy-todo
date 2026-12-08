@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "werty.todo",
+  "name": "To-do",
+  "version": "1.1.0",
+  "author": "werty",
+  "description": "A to-do list in the bar, in groups, with links you can hand to Claude Code",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "To-do",
+    "description": "Tasks and groups of tasks, ticked off from the bar",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "showCount": true
+    },
+    "schema": [
+      {
+        "key": "showCount",
+        "type": "boolean",
+        "label": "Show the number of open tasks",
+        "defaultValue": true
+      }
+    ]
+  }
+}

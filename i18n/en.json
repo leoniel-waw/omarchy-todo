@@ -1,0 +1,36 @@
+{
+  "title": "To-do",
+  "summary.allDone": "All done",
+  "summary.progress": { "one": "%1 of %2 done", "other": "%1 of %2 done" },
+
+  "field.addTask": "Add a task…",
+  "field.addToGroup": "Add a task to this group…",
+  "field.groupName": "Name the new group…",
+
+  "row.addToGroup": "Add a task",
+  "group.progress": "%1/%2",
+
+  "action.newGroup": "New group",
+  "action.clearDone": "Clear finished tasks",
+  "action.addToGroup": "Add a task to this group",
+  "action.copyLink": "Copy link (for Claude)",
+  "action.linkCopied": "Link copied",
+  "action.rename": "Rename",
+  "action.deleteTask": "Delete task",
+  "action.deleteGroup": "Delete group",
+  "action.undo": "Undo",
+
+  "empty.title": "Nothing to do yet",
+  "empty.hint": "Type a task above and press Enter, or start a group.",
+
+  "undo.task": "Task deleted",
+  "undo.group": "Group deleted",
+  "undo.groupWithTasks": { "one": "Group and its %1 task deleted", "other": "Group and its %1 tasks deleted" },
+  "undo.cleared": { "one": "%1 finished task cleared", "other": "%1 finished tasks cleared" },
+
+  "keys": "Space done · a add · g group · e rename · y copy link · x delete · u undo",
+
+  "tooltip.empty": "To-do list",
+  "tooltip.allDone": "To-do: all done",
+  "tooltip.open": { "one": "%1 task left", "other": "%1 tasks left" }
+}
