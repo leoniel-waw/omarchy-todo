@@ -27,7 +27,33 @@ Omarchy's own panels, in `~/.config/hypr/bindings.lua` (pick any free key):
 o.bind("SUPER + CTRL + Y", "To-do", { panel = "werty.todo" })
 ```
 
-Update with `omarchy plugin update werty.todo`.
+## Update
+
+```bash
+omarchy plugin update werty.todo
+```
+
+The Claude skill is a copy, which updating the plugin doesn't touch. If you
+installed it, copy it again after each update so Claude follows the current
+version:
+
+```bash
+cp -r ~/.config/omarchy/plugins/werty.todo/claude/todo-links ~/.claude/skills/
+```
+
+### Coming from 1.1.1 or earlier
+
+Those versions suggested one permission rule for every to-do command,
+`Bash(omarchy-shell werty.todo:*)`, which also lets Claude rename and delete
+without asking, and their skill let a task's text act as instructions. If
+you set up the Claude links then:
+
+1. Copy the skill again, as above.
+2. In Claude Code, open `/permissions` and remove
+   `Bash(omarchy-shell werty.todo:*)`. Look under User settings and under
+   the project settings of every project where you allowed it.
+3. Add the three narrower rules from [Links for Claude](#links-for-claude)
+   if you want Claude to read and tick without asking.
 
 ## Remove
 
@@ -37,7 +63,8 @@ omarchy plugin remove werty.todo
 
 Your list stays in `~/.local/state/omarchy/todo/todo.json`; delete that file
 too if you don't want to keep it. If you installed the Claude skill, remove
-`~/.claude/skills/todo-links` as well.
+`~/.claude/skills/todo-links` as well, and in `/permissions` remove the
+`omarchy-shell werty.todo` rules you added.
 
 ## Use
 
