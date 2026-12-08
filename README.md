@@ -3,11 +3,13 @@
 A to-do list in the Omarchy bar, with links you can hand to Claude Code. The
 icon shows how many tasks are still open; click it for the list.
 
-![The to-do panel](preview.png)
+![The to-do panel in the Tokyo Night, Catppuccin Latte and Gruvbox themes](preview.png)
 
 - **Tasks and groups.** Type a task and press Enter. Groups hold tasks that
   belong together and fold away when you don't need them.
 - **Keyboard first.** Every action has a key; the panel opens ready to type.
+- **Follows your theme.** Colours come from the current Omarchy theme, light
+  or dark, and change with it.
 - **Links for Claude.** Copy a task's or group's link, paste it into Claude
   Code, and Claude ticks each task off as it finishes it.
 - **Undo.** Anything deleted comes back with Undo for ten seconds.

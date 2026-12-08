@@ -43,8 +43,10 @@ PanelKeyCatcher {
     copied: "\u{F012C}"       // md-check
   })
 
-  readonly property color dim: Qt.darker(foreground, 1.5)
-  readonly property color faint: Qt.darker(foreground, 1.9)
+  // Secondary text fades toward the card's background. Darkening it instead
+  // only works on dark themes: on a light one it makes it stand out more.
+  readonly property color dim: Util.alpha(foreground, 0.62)
+  readonly property color faint: Util.alpha(foreground, 0.45)
   readonly property color checkedColor: Style.selectedStateColor(foreground, accent)
   readonly property real indentWidth: Style.space(24)
 
